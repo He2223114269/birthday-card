@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05080d">
+<title>致小汇阳 · 生日快乐</title>
+<style>
+  html,body{height:100%;margin:0;padding:0;background:#05080d;overflow:hidden}
+  #frame{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:#05080d}
+  #loading{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:20px;background:radial-gradient(120% 90% at 50% 0%,#0b1420 0%,#05080d 70%);
+    color:#e3cc9a;font-family:'Noto Serif SC','Songti SC','STSong',serif;z-index:2;
+    transition:opacity .6s ease;letter-spacing:.18em}
+  #loading.hide{opacity:0;pointer-events:none}
+  .ring{width:44px;height:44px;border:1px solid rgba(227,204,154,.25);
+    border-top-color:#e3cc9a;border-radius:50%;animation:spin 1s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .word{font-size:14px;opacity:.85}
+  .sub{font-size:11px;opacity:.5;letter-spacing:.3em}
+</style>
+</head>
+<body>
+<div id="loading" aria-live="polite">
+  <div class="ring"></div>
+  <div class="word">正在为你展开这封信</div>
+  <div class="sub">MERRY CHRISTMAS EVE</div>
+</div>
+<iframe id="frame" src="https://horse-eve-birthday.app.workbuddy.host/?sharecode=MNYZ7UIOLZ"
+  title="致小汇阳 · 生日快乐" allow="fullscreen; clipboard-write" scrolling="no"></iframe>
+<script>
+  var frame=document.getElementById('frame');
+  var loading=document.getElementById('loading');
+  function reveal(){loading.classList.add('hide');setTimeout(function(){loading.remove();},700);}
+  frame.addEventListener('load',function(){setTimeout(reveal,260);});
+  setTimeout(reveal,4000);
+</script>
+</body>
+</html>
